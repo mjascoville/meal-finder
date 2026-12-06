@@ -20,6 +20,10 @@
 	color: #4b5d51;
 }
 
+.recipe-description {
+	margin: 0 0 1rem;
+}
+
 .recipe-image {
 	width: 100%;
 	border-radius: 0.8rem;

@@ -8,6 +8,7 @@
   <title>Add a Recipe | Meal Finder</title>
   <link rel="stylesheet" href="css/add-recipe.css">
   <link rel="stylesheet" href="css/navigation.css">
+  <script type="module" src="js/add-recipe.mjs"></script>
   <script type="module" src="js/navigation.mjs"></script>
 </head>
 <body>
@@ -19,10 +20,10 @@
     <div class="container add-content">
       <div class="intro">
         <h1>Add a Recipe</h1>
-        <p>Save one of your own recipes by filling out the details below.</p>
+        <p>Save one of your own recipes by filling out the details below. Recipes you add can be found in your saved recipes.</p>
       </div>
 
-      <form class="form" action="#" method="post">
+      <form id="add-recipe-form" class="form" action="#" method="post">
         <div class="field">
           <label for="name">Recipe name</label>
           <input type="text" id="name" name="name" required>
@@ -92,6 +93,7 @@
         </div>
 
         <button class="submit" type="submit">Save recipe</button>
+        <p id="add-recipe-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </main>

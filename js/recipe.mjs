@@ -1,5 +1,5 @@
 import { getMealById } from "./recipedb.mjs";
-import { isRecipeSaved, removeSavedRecipe, saveRecipe } from "./saved.mjs";
+import { getSavedRecipes, isRecipeSaved, removeSavedRecipe, saveRecipe } from "./saved.mjs";
 import { addShoppingIngredients } from "./shopping-storage.mjs";
 
 const recipeStatus = document.querySelector("#recipe-status");
@@ -27,8 +27,14 @@ function updateSaveButton() {
 	}
 }
 
-// Extract ingredients and measurements from TheMealDB data.
+// Extract ingredients from either a custom recipe or a TheMealDB record.
 function getRecipeIngredients(meal) {
+	if (Array.isArray(meal.ingredients)) {
+		return meal.ingredients.filter((ingredient) =>
+			typeof ingredient === "string" && ingredient.trim(),
+		);
+	}
+
 	const ingredients = [];
 
 	for (let number = 1; number <= 20; number += 1) {
@@ -76,8 +82,15 @@ function showRecipe(meal) {
 	currentMeal = meal;
 	document.title = `${meal.strMeal} | Meal Finder`;
 	document.querySelector("#recipe-title").textContent = meal.strMeal;
-	document.querySelector("#recipe-meta").textContent =
-		[meal.strCategory, meal.strArea].filter(Boolean).join(" / ");
+	const metadata = [meal.strCategory, meal.strArea].filter(Boolean);
+	if (Number.isFinite(meal.servings)) metadata.push(`Serves ${meal.servings}`);
+	if (Number.isFinite(meal.prepTime)) metadata.push(`Prep ${meal.prepTime} minutes`);
+	if (Number.isFinite(meal.cookTime)) metadata.push(`Cook ${meal.cookTime} minutes`);
+	document.querySelector("#recipe-meta").textContent = metadata.join(" / ");
+
+	const description = document.querySelector("#recipe-description");
+	description.textContent = meal.strDescription || "";
+	description.hidden = !meal.strDescription;
 
 	const image = document.querySelector("#recipe-image");
 	if (meal.strMealThumb) {
@@ -138,7 +151,11 @@ async function loadRecipe() {
 	}
 
 	try {
-		const meal = await getMealById(mealId);
+		const meal = mealId.startsWith("user-")
+			? getSavedRecipes().find(recipe =>
+				recipe.idMeal === mealId && recipe.isUserRecipe
+			)
+			: await getMealById(mealId);
 		if (!meal) {
 			recipeStatus.textContent = "Recipe not found. It may no longer be available.";
 			return;
@@ -146,7 +163,7 @@ async function loadRecipe() {
 
 		showRecipe(meal);
 	} catch (error) {
-		console.error("TheMealDB recipe lookup failed:", error);
+		console.error("Could not load recipe details:", error);
 		recipeStatus.textContent = "Unable to load this recipe right now. Please try again.";
 	}
 }

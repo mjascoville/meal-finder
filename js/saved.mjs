@@ -80,6 +80,13 @@ function createRecipeCard(meal) {
 		content.append(info);
 	}
 
+	if (meal.strDescription) {
+		const description = document.createElement("p");
+		description.className = "saved-recipe-card__description";
+		description.textContent = meal.strDescription;
+		content.append(description);
+	}
+
 	const removeButton = document.createElement("button");
 	removeButton.className = "saved-recipe-card__remove";
 	removeButton.type = "button";

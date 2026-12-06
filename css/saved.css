@@ -44,6 +44,10 @@
 	content: "";
 }
 
+.saved-recipe-card__description {
+	margin-bottom: 0;
+}
+
 .saved-recipe-card__remove {
 	position: relative;
 	z-index: 1;
