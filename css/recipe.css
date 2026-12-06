@@ -83,13 +83,17 @@ button:focus-visible {
 }
 
 @media (max-width: 650px) {
-	.recipe-header,
-	.recipe-content {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1rem;
-	}
+    .recipe-header,
+    .recipe-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
 
-	.recipe-image {
-		max-width: 32rem;
-	}
+    .recipe-image {
+        width: 100%;
+        max-width: 24rem;
+        max-height: 12rem;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
 }
