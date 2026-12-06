@@ -56,4 +56,5 @@ form.addEventListener("submit", event => {
   form.reset();
   statusMessage.textContent =
     `${name} was saved. You can find it on the Saved Recipes page.`;
+  window.alert(`${name} was saved to your recipes.`);
 });
