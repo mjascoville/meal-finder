@@ -19,11 +19,13 @@ const searchFunctions = {
 	ingredient: searchMealsByIngredient,
 	category: searchMealsByCategory,
 };
+
 const searchLabels = {
 	name: "meal name",
 	ingredient: "ingredient",
 	category: "category",
 };
+
 let searchMode = searchParams.get("type");
 
 if (!searchFunctions[searchMode]) {
@@ -78,6 +80,7 @@ function updateSearchOptionsPlacement() {
 		Math.max(viewportGutter, actionsRect.left),
 		viewportWidth - viewportGutter - menuWidth,
 	);
+
 	searchActions.style.setProperty(
 		"--search-options-left",
 		`${menuLeft - actionsRect.left}px`,
@@ -90,6 +93,7 @@ searchTypeButton.addEventListener("click", () => {
 	if (!isOpen) {
 		updateSearchOptionsPlacement();
 	}
+
 	searchTypeButton.setAttribute("aria-expanded", String(!isOpen));
 	searchTypeOptions.setAttribute("aria-hidden", String(isOpen));
 	searchActions.classList.toggle("is-open", !isOpen);
@@ -158,6 +162,7 @@ async function showSearchResults() {
 	}
 
 	statusMessage.textContent = `Searching by ${searchLabels[searchMode]}...`;
+	statusMessage.classList.add("is-loading");
 
 	try {
 		const meals = await searchFunctions[searchMode](searchTerm);
@@ -171,6 +176,8 @@ async function showSearchResults() {
 	} catch (error) {
 		console.error("TheMealDB search failed:", error);
 		statusMessage.textContent = "Unable to load recipes right now. Please try again.";
+	} finally {
+		statusMessage.classList.remove("is-loading");
 	}
 }
 
